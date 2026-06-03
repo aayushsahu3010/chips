@@ -34,10 +34,7 @@ class ProfileScreen extends ConsumerWidget {
       backgroundColor: AppColors.scaffoldBg,
       appBar: AppBar(
         title: const Text('Profile'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => context.pop(),
-        ),
+        automaticallyImplyLeading: false,
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),

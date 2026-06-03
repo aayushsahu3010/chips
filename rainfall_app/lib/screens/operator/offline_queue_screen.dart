@@ -19,10 +19,7 @@ class OfflineQueueScreen extends ConsumerWidget {
       backgroundColor: AppColors.scaffoldBg,
       appBar: AppBar(
         title: const Text('Offline Queue'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        automaticallyImplyLeading: false,
         actions: [
           if (pending.isNotEmpty)
             TextButton.icon(

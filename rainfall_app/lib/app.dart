@@ -6,35 +6,21 @@ import 'core/theme/app_theme.dart';
 import 'providers/auth_provider.dart';
 import 'screens/splash/splash_screen.dart';
 import 'screens/auth/login_screen.dart';
-import 'screens/home/home_screen.dart';
-import 'screens/operator/map_gps_screen.dart';
-import 'screens/operator/rainfall_entry_screen.dart';
-import 'screens/operator/station_detail_screen.dart';
-import 'screens/operator/offline_queue_screen.dart';
-import 'screens/district/district_gis_screen.dart';
-import 'screens/state_admin/state_gis_screen.dart';
-import 'screens/profile/profile_screen.dart';
+import 'screens/main_scaffold.dart';
+// Note: individual screens are now tabs in MainScaffold
 
 final _router = GoRouter(
   initialLocation: '/',
   redirect: (context, state) {
-    // Auth guard happens in individual screens for MVP simplicity
+    // Auth guard is handled internally by screens for MVP
     return null;
   },
   routes: [
     GoRoute(path: '/', builder: (_, __) => const SplashScreen()),
     GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
-    GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
-    GoRoute(path: '/station/:id',
-        builder: (_, s) => StationDetailScreen(stationId: s.pathParameters['id']!)),
-    GoRoute(path: '/map/:id',
-        builder: (_, s) => MapGpsScreen(stationId: s.pathParameters['id']!)),
-    GoRoute(path: '/rainfall-entry/:id',
-        builder: (_, s) => RainfallEntryScreen(stationId: s.pathParameters['id']!)),
-    GoRoute(path: '/offline-queue', builder: (_, __) => const OfflineQueueScreen()),
-    GoRoute(path: '/district-gis', builder: (_, __) => const DistrictGisScreen()),
-    GoRoute(path: '/state-gis', builder: (_, __) => const StateGisScreen()),
-    GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen()),
+    GoRoute(path: '/home', builder: (_, __) => const MainScaffold()),
+    // Drill down routes (future)
+    // GoRoute(path: '/station/:id', ...)
   ],
 );
 
